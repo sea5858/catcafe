@@ -241,6 +241,6 @@ function startMusic(){if(musicTimer)return;let chords=[[261.63,329.63,392.00,523
 function stopMusic(){clearInterval(musicTimer);musicTimer=null}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.shift?.active){if(timer){clearInterval(timer);timer=null}startClock();render()}});
 $('dateLine').textContent=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date())+' ・ 今天也一起享受貓咪時光';
-if(state.shiftDate&&state.shiftDate!==today()){state.shift=null;state.shiftDate='';persist()}else if(state.shift?.active)startClock()
+// 存檔只會在玩家選擇使用者後載入；日期檢查於 activateProfile() 執行。
 render();
 </script></body></html>
