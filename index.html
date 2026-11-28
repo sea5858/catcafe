@@ -76,6 +76,7 @@ nav button{font-size:12px}nav button span{font-size:27px}
 @media(min-width:600px){body{padding:18px 0}.app{border-radius:25px;min-height:calc(100dvh - 36px)}nav{bottom:18px;border-radius:0 0 25px 25px}}
 .sleep-signal{font-size:22px;font-weight:900;color:#b98b9a;margin:8px 0;min-height:34px}.sleep-signal span{font-size:14px;vertical-align:middle}.sleep-signal.ready{color:#e35d8a;animation:heartPulse .65s infinite alternate}.sleep-meter{position:relative;overflow:visible!important;margin:20px 0 16px!important}.sleep-heart{position:absolute;left:51.5%;top:50%;transform:translate(-50%,-50%);font-size:26px;color:#d4bfc5;text-shadow:0 1px 4px #fff}.sleep-heart.lit{color:#f04482;transform:translate(-50%,-50%) scale(1.3);filter:drop-shadow(0 0 8px #f68bb4);animation:heartPulse .45s infinite alternate}.sleep-tap.ready{background:#f08eae;box-shadow:0 4px 0 #d86f94;animation:heartPulse .55s infinite alternate}@keyframes heartPulse{from{filter:brightness(1)}to{filter:brightness(1.2)}}.lounge-cat-photo-hi{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;image-rendering:auto;}
 .lounge-cat-photo-hi{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;border-radius:16px;image-rendering:auto;}
+.lounge-cat-character{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:contain;object-position:center bottom;border-radius:16px;background:#f5e9ff;padding:8px;box-sizing:border-box}
 </style>
 </head>
 <body><div class="app">
@@ -123,7 +124,7 @@ nav button{font-size:12px}nav button span{font-size:27px}
 <nav><button class="active" data-screen="home" onclick="go('home')"><span>🏠</span>首頁</button><button data-screen="salon" onclick="go('salon')"><span>🛁</span>美容店</button><button data-screen="ledger" onclick="go('ledger')"><span>📒</span>存摺</button><button data-screen="play" onclick="go('play')"><span>🧸</span>休息室</button><button data-screen="settings" onclick="go('settings')"><span>⚙️</span>設定</button></nav>
 <div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div><div class="toast" id="toast"></div>
 </div>
-<script>function loungeCatScene(caption,index=0){let pos=[['0%','0%'],['33.333%','0%'],['66.666%','0%'],['100%','0%'],['0%','33.333%'],['33.333%','33.333%'],['66.666%','33.333%'],['100%','33.333%'],['0%','66.666%'],['33.333%','66.666%'],['66.666%','66.666%'],['100%','66.666%'],['0%','100%']][index%13];let photo=index===7?'<img class="lounge-cat-photo-hi" src="./cat-sleep-upload.jpg?v=fa20b39" alt="高清晰度睡眠貓咪照片">':'<div class="lounge-cat-photo" style="background-position:'+pos[0]+' '+pos[1]+'"></div>';return '<div class="lounge-cat-scene">'+photo+'<div class="lounge-cat-caption">'+(caption||'陪小貓玩一會兒吧！')+'</div></div>'}
+<script>function loungeCatScene(caption,index=0){let pose=((Number(index)||0)%13)+1;let photo='<img class="lounge-cat-character" src="./assets/cat_pose_'+String(pose).padStart(2,'0')+'.png" alt="橘色Q版貓咪不同姿勢" loading="lazy">';return '<div class="lounge-cat-scene">'+photo+'<div class="lounge-cat-caption">'+(caption||'陪小貓玩一會兒吧！')+'</div></div>'}
 
 'use strict';
 const $=id=>document.getElementById(id), KEY='purr-cafe-save-v1';
