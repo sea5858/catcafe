@@ -239,8 +239,13 @@ function toggleMusic(){state.sound.music=!state.sound.music;persist();if(state.s
 function playSoftChord(freqs){try{let c=audio(),now=c.currentTime;freqs.forEach((freq,index)=>{let o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type=index===0?'sine':'triangle';o.frequency.setValueAtTime(freq,now);f.type='lowpass';f.frequency.value=850;g.gain.setValueAtTime(.0001,now);g.gain.linearRampToValueAtTime(index===0?.018:.008,now+1.8);g.gain.setTargetAtTime(.0001,now+4.4,.8);o.connect(f);f.connect(g);g.connect(c.destination);o.start(now);o.stop(now+7)})}catch{}}
 function startMusic(){if(musicTimer)return;let chords=[[261.63,329.63,392.00,523.25],[220.00,261.63,329.63,440.00],[174.61,220.00,261.63,349.23],[196.00,246.94,293.66,392.00]],i=0;playSoftChord(chords[0]);musicTimer=setInterval(()=>{if(state.sound.music){playSoftChord(chords[(++i)%chords.length])}},5200)}
 function stopMusic(){clearInterval(musicTimer);musicTimer=null}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.shift?.active){if(timer){clearInterval(timer);timer=null}startClock();render()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&activeProfile&&state.shift?.active){if(timer){clearInterval(timer);timer=null}startClock();render()}});
 $('dateLine').textContent=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date())+' ・ 今天也一起享受貓咪時光';
 // 存檔只會在玩家選擇使用者後載入；日期檢查於 activateProfile() 執行。
+
+renderProfileGate();
+if(!profiles.length&&localStorage.getItem('purr-cafe-save-v1')){profiles.push({id:'legacy',name:'舊存檔',key:'purr-cafe-save-v1',updatedAt:Date.now()});writeProfiles();renderProfileGate()}
+window.addEventListener('pagehide',()=>{if(activeProfile){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&activeProfile){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}});
 render();
 </script></body></html>
